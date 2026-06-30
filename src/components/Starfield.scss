@@ -1,0 +1,52 @@
+.starfield {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  background: radial-gradient(ellipse at top, #161a3a 0%, var(--color-bg) 55%);
+
+  &__layer {
+    position: absolute;
+    top: 0;
+    left: 0;
+    border-radius: 50%;
+    background: transparent;
+
+    &::after {
+      content: '';
+      position: absolute;
+      top: 2000px;
+      left: 0;
+      width: 1px;
+      height: 1px;
+      border-radius: 50%;
+      box-shadow: inherit;
+    }
+  }
+
+  &__layer--small {
+    animation: drift-down 140s linear infinite;
+  }
+
+  &__layer--medium {
+    animation: drift-down 90s linear infinite;
+    opacity: 0.85;
+  }
+
+  &__layer--large {
+    animation: drift-down 60s linear infinite, twinkle 4s ease-in-out infinite;
+  }
+}
+
+[data-theme='light'] .starfield {
+  opacity: 0.35;
+}
+
+@keyframes drift-down {
+  from {
+    transform: translateY(0);
+  }
+  to {
+    transform: translateY(2000px);
+  }
+}

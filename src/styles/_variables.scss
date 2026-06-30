@@ -1,0 +1,61 @@
+// Breakpoints chosen to match common Chrome DevTools device presets
+$bp-mobile-s: 320px;
+$bp-mobile-l: 425px;
+$bp-tablet: 768px;
+$bp-laptop: 1024px;
+$bp-desktop: 1440px;
+
+@mixin mobile {
+  @media (max-width: #{$bp-mobile-l}) {
+    @content;
+  }
+}
+
+@mixin tablet {
+  @media (max-width: #{$bp-tablet}) {
+    @content;
+  }
+}
+
+@mixin laptop {
+  @media (max-width: #{$bp-laptop}) {
+    @content;
+  }
+}
+
+@mixin desktop-up {
+  @media (min-width: #{$bp-desktop}) {
+    @content;
+  }
+}
+
+:root,
+[data-theme='dark'] {
+  --color-bg: #05060f;
+  --color-bg-elevated: #0d0f23;
+  --color-bg-card: #11142b;
+  --color-border: #262b4d;
+  --color-text: #eef0ff;
+  --color-text-muted: #9aa0c7;
+  --color-accent: #7c5cff;
+  --color-accent-soft: rgba(124, 92, 255, 0.18);
+  --color-accent-2: #00d9c0;
+  --color-danger: #ff5c7a;
+  --shadow-soft: 0 20px 60px rgba(0, 0, 0, 0.45);
+  --overlay-bg: rgba(2, 3, 12, 0.75);
+}
+
+[data-theme='light'] {
+  --color-bg: #f4f5fb;
+  --color-bg-elevated: #ffffff;
+  --color-bg-card: #ffffff;
+  --color-border: #dfe1f2;
+  --color-text: #161829;
+  --color-text-muted: #585e82;
+  --color-accent: #5b3dff;
+  --color-accent-soft: rgba(91, 61, 255, 0.1);
+  --color-accent-2: #00a896;
+  --color-danger: #d62a4d;
+  --shadow-soft: 0 20px 50px rgba(20, 20, 50, 0.12);
+  --overlay-bg: rgba(20, 22, 40, 0.55);
+}
