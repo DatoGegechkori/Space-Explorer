@@ -6,6 +6,7 @@ A React single-page app for exploring space: NASA's daily astronomy pictures, a 
 
 ## Live Demo
 
+space-explorer-gege.netlify.app
 ---
 
 ## Features
